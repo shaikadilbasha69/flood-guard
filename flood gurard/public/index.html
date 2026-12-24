@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Varada Drishti — AI Flood Early Warning System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+
+<div class="shell">
+
+  <!-- ============ SIDEBAR (desktop) ============ -->
+  <aside class="sidebar">
+    <div class="brand" id="brandLink">
+      <div class="brand-mark">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v6M12 22c-3.5 0-6-2.5-6-6 0-3 2-5 6-11 4 6 6 8 6 11 0 3.5-2.5 6-6 6z"/></svg>
+      </div>
+      <div>
+        <div class="brand-name">VARADA DRISHTI</div>
+        <div class="brand-sub">Flood Early Warning</div>
+      </div>
+    </div>
+
+    <div class="nav-group-label">Monitor</div>
+    <nav class="nav">
+      <button class="nav-item" data-route="dashboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>Dashboard</button>
+      <button class="nav-item" data-route="map"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 20l-5.5-2V4L9 6M9 20l6-2M9 20V6M15 18l5.5 2V4L15 6M15 18V6M9 6l6-2"/></svg>Live Map</button>
+      <button class="nav-item" data-route="villages"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V9l7-5 7 5v12M9 21v-6h6v6"/></svg>Villages</button>
+      <button class="nav-item" data-route="alerts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><path d="M12 9v4M12 17h.01"/></svg>Alerts<span class="nav-badge" id="alertsBadge">4</span></button>
+    </nav>
+
+    <div class="nav-group-label">Data & Insight</div>
+    <nav class="nav">
+      <button class="nav-item" data-route="weather"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.7 7.7a5 5 0 10-8.6 4.6M12 12v8M8 20h8"/><path d="M17.7 7.7c.5 1.4.3 3-.6 4.3"/></svg>Weather</button>
+      <button class="nav-item" data-route="river"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h2a2 2 0 012 2v0a2 2 0 002 2h0a2 2 0 012 2v2M2 8h20M6 4h12a2 2 0 012 2v12a2 2 0 01-2 2H6a2 2 0 01-2-2V6a2 2 0 012-2z"/></svg>River Levels</button>
+      <button class="nav-item" data-route="forecast"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14l4-4 4 4 8-8M20 6v5M20 6h-5"/></svg>Forecast</button>
+      <button class="nav-item" data-route="analytics"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18M7 15l4-6 3 3 5-7"/></svg>Analytics</button>
+    </nav>
+
+    <div class="nav-group-label">System</div>
+    <nav class="nav">
+      <button class="nav-item" data-route="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 11-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 11-2.83-2.83l.06-.06A1.65 1.65 0 004.6 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 112.83-2.83l.06.06A1.65 1.65 0 009 4.6a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 112.83 2.83l-.06.06A1.65 1.65 0 0019.4 9c.13.36.47.6.85.6H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>Settings</button>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="sys-status-mini"><span class="dot"></span> All sensors online</div>
+      <div class="sys-status-mini"><span class="dot" style="background:var(--cyan); box-shadow:0 0 0 3px rgba(14,165,196,.18)"></span> Model synced 4 min ago</div>
+    </div>
+  </aside>
+
+  <!-- ============ MAIN ============ -->
+  <div class="main">
+    <header class="topbar">
+      <div class="topbar-left">
+        <h1 id="pageTitle">Dashboard</h1>
+        <div class="loc" id="pageLoc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg> <span>Godavari River Basin, Bhadrachalam Division</span></div>
+      </div>
+      <div class="topbar-right">
+        <button class="sys-pill" id="sysPill"><span class="dot"></span> System Operational</button>
+
+        <button class="icon-btn" id="notifBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 00-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 01-3.46 0"/></svg><span class="ping" id="notifPing"></span></button>
+        <div class="dropdown-panel" id="notifPanel">
+          <div class="dropdown-head">Notifications</div>
+          <div id="notifList"></div>
+        </div>
+
+        <div class="clock" id="clockBox"><div id="clockTime">--:--:--</div><div class="d" id="clockDate">—</div></div>
+
+        <button class="profile" id="profileBtn">
+          <div class="avatar">RS</div>
+          <div>
+            <div class="profile-name">Ravi Sankar</div>
+            <div class="profile-role">Duty Officer</div>
+          </div>
+        </button>
+        <div class="dropdown-panel profile-panel" id="profilePanel">
+          <button class="profile-menu-item" data-action="settings">⚙️ Account Settings</button>
+          <button class="profile-menu-item" data-action="logout">↩️ Sign Out</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="content" id="pageContent">
+      <div class="state-box" style="padding:100px 20px;"><div class="spinner"></div><div class="state-desc">Loading…</div></div>
+    </main>
+  </div>
+</div>
+
+<!-- ============ MOBILE BOTTOM NAV ============ -->
+<nav class="mobile-nav">
+  <button class="mnav-item" data-route="dashboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>Home</button>
+  <button class="mnav-item" data-route="map"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 20l-5.5-2V4L9 6M9 20l6-2M9 20V6M15 18l5.5 2V4L15 6M15 18V6M9 6l6-2"/></svg>Map</button>
+  <button class="mnav-item" data-route="villages"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V9l7-5 7 5v12M9 21v-6h6v6"/></svg>Villages</button>
+  <button class="mnav-item" data-route="alerts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><path d="M12 9v4M12 17h.01"/></svg>Alerts<span class="mnav-dot"></span></button>
+  <div class="mnav-more-wrap" style="position:relative;">
+    <button class="mnav-item" id="mnavMoreBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 11-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 11-2.83-2.83l.06-.06A1.65 1.65 0 004.6 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 112.83-2.83l.06.06A1.65 1.65 0 009 4.6a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 112.83 2.83l-.06.06A1.65 1.65 0 0019.4 9c.13.36.47.6.85.6H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>More</button>
+    <div class="dropdown-panel" id="morePanel" style="bottom:calc(100% + 10px); top:auto; right:-8px; width:200px;">
+      <button class="profile-menu-item" data-route="weather">🌦️ Weather</button>
+      <button class="profile-menu-item" data-route="river">🌊 River Levels</button>
+      <button class="profile-menu-item" data-route="forecast">📈 Forecast</button>
+      <button class="profile-menu-item" data-route="analytics">📊 Analytics</button>
+      <button class="profile-menu-item" data-route="settings">⚙️ Settings</button>
+    </div>
+  </div>
+</nav>
+
+<!-- ============ MODAL ============ -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal-box">
+    <div class="modal-header">
+      <div class="modal-title" id="modalTitle"></div>
+      <button class="modal-close" id="modalCloseBtn">✕</button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+    <div class="modal-footer" id="modalFooter"></div>
+  </div>
+</div>
+
+<!-- ============ TOASTS ============ -->
+<div class="toast-stack" id="toastStack"></div>
+
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
